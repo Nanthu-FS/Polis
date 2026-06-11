@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+polis_save.json
+.env
+.env.*
+!.env.example

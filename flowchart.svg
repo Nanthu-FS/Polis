@@ -1,0 +1,166 @@
+<svg viewBox="0 0 1180 760" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono', Consolas, monospace">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#7e8a94"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#e8a33d"/>
+    </marker>
+  </defs>
+
+  <rect width="1180" height="760" fill="#0b0e11"/>
+
+  <!-- title -->
+  <rect x="0" y="0" width="1180" height="56" fill="#11151a"/>
+  <line x1="0" y1="56" x2="1180" y2="56" stroke="#232c35"/>
+  <rect x="36" y="23" width="10" height="10" fill="#e8a33d"/>
+  <text x="58" y="34" fill="#e8a33d" font-size="18" font-weight="700" letter-spacing="6">POLIS</text>
+  <text x="160" y="34" fill="#4d575f" font-size="11">architecture — deterministic body, LLM mind</text>
+  <text x="1144" y="34" fill="#4d575f" font-size="11" text-anchor="end">24 agents · 100% local</text>
+
+  <!-- ===================== BROWSER ===================== -->
+  <rect x="30" y="86" width="270" height="300" fill="#11151a" stroke="#232c35"/>
+  <text x="44" y="110" fill="#9a7335" font-size="10" letter-spacing="3">BROWSER — FIELD OBSERVATORY</text>
+
+  <rect x="48" y="126" width="234" height="52" fill="#161c22" stroke="#232c35"/>
+  <text x="62" y="148" fill="#cfd6dd" font-size="12">Pixel-art canvas</text>
+  <text x="62" y="166" fill="#7e8a94" font-size="10">procedural tiles + sprites · day/night</text>
+
+  <rect x="48" y="190" width="234" height="40" fill="#161c22" stroke="#232c35"/>
+  <text x="62" y="208" fill="#cfd6dd" font-size="12">Census roster</text>
+  <text x="62" y="222" fill="#7e8a94" font-size="10">live activities</text>
+
+  <rect x="48" y="242" width="234" height="52" fill="#161c22" stroke="#232c35"/>
+  <text x="62" y="262" fill="#cfd6dd" font-size="12">Inspector</text>
+  <text x="62" y="280" fill="#7e8a94" font-size="10">dossier · memory · bonds · talk</text>
+
+  <rect x="48" y="306" width="234" height="52" fill="#161c22" stroke="#d9534f"/>
+  <text x="62" y="326" fill="#cfd6dd" font-size="12">Event console</text>
+  <text x="62" y="344" fill="#d9534f" font-size="10">inject: "a storm hits the school"</text>
+
+  <!-- ===================== SERVER ===================== -->
+  <rect x="360" y="86" width="220" height="300" fill="#11151a" stroke="#232c35"/>
+  <text x="374" y="110" fill="#9a7335" font-size="10" letter-spacing="3">FASTAPI SERVER</text>
+
+  <rect x="378" y="126" width="184" height="60" fill="#161c22" stroke="#5cb870"/>
+  <text x="392" y="148" fill="#5cb870" font-size="12">WebSocket /ws</text>
+  <text x="392" y="166" fill="#7e8a94" font-size="10">world snapshot every tick</text>
+  <text x="392" y="180" fill="#7e8a94" font-size="10">positions · bubbles · feed</text>
+
+  <rect x="378" y="200" width="184" height="74" fill="#161c22" stroke="#232c35"/>
+  <text x="392" y="222" fill="#cfd6dd" font-size="12">REST</text>
+  <text x="392" y="240" fill="#7e8a94" font-size="10">/api/citizen · /api/chat</text>
+  <text x="392" y="254" fill="#7e8a94" font-size="10">/api/event · /api/speed</text>
+
+  <rect x="378" y="290" width="184" height="52" fill="#161c22" stroke="#232c35"/>
+  <text x="392" y="312" fill="#cfd6dd" font-size="12">polis_save.json</text>
+  <text x="392" y="330" fill="#7e8a94" font-size="10">autosave · resume on boot</text>
+
+  <!-- ===================== ENGINE ===================== -->
+  <rect x="640" y="86" width="240" height="300" fill="#11151a" stroke="#232c35"/>
+  <text x="654" y="110" fill="#9a7335" font-size="10" letter-spacing="3">SIMULATION ENGINE</text>
+  <text x="654" y="124" fill="#4d575f" font-size="9">deterministic — never waits on a model</text>
+
+  <rect x="658" y="136" width="204" height="44" fill="#161c22" stroke="#e8a33d"/>
+  <text x="672" y="156" fill="#e8a33d" font-size="12">Tick loop</text>
+  <text x="672" y="172" fill="#7e8a94" font-size="10">5 sim-min per tick · speed 0–4x</text>
+
+  <rect x="658" y="192" width="204" height="40" fill="#161c22" stroke="#232c35"/>
+  <text x="672" y="210" fill="#cfd6dd" font-size="12">Needs decay</text>
+  <text x="672" y="224" fill="#7e8a94" font-size="10">energy · social · mood</text>
+
+  <rect x="658" y="244" width="204" height="40" fill="#161c22" stroke="#232c35"/>
+  <text x="672" y="262" fill="#cfd6dd" font-size="12">Schedule + A* pathfinding</text>
+  <text x="672" y="276" fill="#7e8a94" font-size="10">walk to work, cafe, tavern, home</text>
+
+  <rect x="658" y="296" width="204" height="52" fill="#161c22" stroke="#6da3c7"/>
+  <text x="672" y="316" fill="#6da3c7" font-size="12">Proximity detector</text>
+  <text x="672" y="334" fill="#7e8a94" font-size="10">idle pair + cooldown + affinity</text>
+  <text x="672" y="346" fill="#7e8a94" font-size="10">-> conversation</text>
+
+  <!-- ===================== LLM LAYER ===================== -->
+  <rect x="30" y="430" width="850" height="220" fill="#11151a" stroke="#232c35"/>
+  <text x="44" y="454" fill="#9a7335" font-size="10" letter-spacing="3">LLM LAYER — ASYNC QUEUE · 2 CONCURRENT · DETERMINISTIC FALLBACKS</text>
+
+  <rect x="48" y="470" width="150" height="74" fill="#161c22" stroke="#232c35"/>
+  <text x="62" y="490" fill="#cfd6dd" font-size="12">Daily planner</text>
+  <text x="62" y="508" fill="#7e8a94" font-size="10">1 call / agent / day</text>
+  <text x="62" y="522" fill="#7e8a94" font-size="10">JSON schedule</text>
+  <text x="62" y="536" fill="#5cb870" font-size="10">llama3.2:3b</text>
+
+  <rect x="212" y="470" width="170" height="74" fill="#161c22" stroke="#6da3c7"/>
+  <text x="226" y="490" fill="#6da3c7" font-size="12">Conversation writer</text>
+  <text x="226" y="508" fill="#7e8a94" font-size="10">1 call -> whole exchange</text>
+  <text x="226" y="522" fill="#7e8a94" font-size="10">lines + summary</text>
+  <text x="226" y="536" fill="#7e8a94" font-size="10">+ affinity_delta</text>
+
+  <rect x="396" y="470" width="150" height="74" fill="#161c22" stroke="#232c35"/>
+  <text x="410" y="490" fill="#cfd6dd" font-size="12">Reflection</text>
+  <text x="410" y="508" fill="#7e8a94" font-size="10">nightly insight -></text>
+  <text x="410" y="522" fill="#7e8a94" font-size="10">high-importance</text>
+  <text x="410" y="536" fill="#7e8a94" font-size="10">memory</text>
+
+  <rect x="560" y="470" width="150" height="74" fill="#161c22" stroke="#232c35"/>
+  <text x="574" y="490" fill="#cfd6dd" font-size="12">Visitor chat</text>
+  <text x="574" y="508" fill="#7e8a94" font-size="10">persona + retrieved</text>
+  <text x="574" y="522" fill="#7e8a94" font-size="10">memories, in character</text>
+
+  <rect x="724" y="470" width="138" height="74" fill="#161c22" stroke="#232c35"/>
+  <text x="738" y="490" fill="#cfd6dd" font-size="12">Narrator</text>
+  <text x="738" y="508" fill="#7e8a94" font-size="10">wry town-crier</text>
+  <text x="738" y="522" fill="#5cb870" font-size="10">qwen2.5:14b</text>
+
+  <!-- memory stream -->
+  <rect x="48" y="560" width="814" height="74" fill="#0e1318" stroke="#e8a33d"/>
+  <text x="62" y="582" fill="#e8a33d" font-size="12">MEMORY STREAM (per citizen)</text>
+  <text x="62" y="600" fill="#7e8a94" font-size="10">observations · dialogue · reflections · events — each with timestamp, importance, embedding</text>
+  <text x="62" y="618" fill="#cfd6dd" font-size="10">retrieval = recency + importance + 1.5 x cosine relevance</text>
+  <text x="690" y="618" fill="#5cb870" font-size="10">nomic-embed-text</text>
+
+  <!-- ===================== OLLAMA ===================== -->
+  <rect x="940" y="430" width="210" height="220" fill="#11151a" stroke="#5cb870"/>
+  <text x="954" y="454" fill="#5cb870" font-size="10" letter-spacing="3">OLLAMA — LOCAL</text>
+  <rect x="958" y="470" width="174" height="36" fill="#161c22" stroke="#232c35"/>
+  <text x="972" y="492" fill="#cfd6dd" font-size="11">llama3.2:3b</text>
+  <rect x="958" y="516" width="174" height="36" fill="#161c22" stroke="#232c35"/>
+  <text x="972" y="538" fill="#cfd6dd" font-size="11">qwen2.5:14b-instruct</text>
+  <rect x="958" y="562" width="174" height="36" fill="#161c22" stroke="#232c35"/>
+  <text x="972" y="584" fill="#cfd6dd" font-size="11">nomic-embed-text</text>
+  <text x="958" y="630" fill="#4d575f" font-size="10">no cloud · no API keys</text>
+
+  <!-- ===================== EDGES ===================== -->
+  <!-- ws to browser -->
+  <path d="M378 156 L300 156" stroke="#5cb870" fill="none" marker-end="url(#arr)"/>
+  <text x="306" y="148" fill="#4d575f" font-size="9">snapshots</text>
+  <!-- browser rest -->
+  <path d="M282 268 L378 237" stroke="#7e8a94" fill="none" marker-end="url(#arr)"/>
+  <path d="M282 332 L378 260" stroke="#d9534f" fill="none" marker-end="url(#arrA)"/>
+  <!-- engine to ws -->
+  <path d="M658 158 L562 158" stroke="#7e8a94" fill="none" marker-end="url(#arr)"/>
+  <!-- engine internal -->
+  <path d="M760 180 L760 192" stroke="#7e8a94" fill="none" marker-end="url(#arr)"/>
+  <path d="M760 232 L760 244" stroke="#7e8a94" fill="none" marker-end="url(#arr)"/>
+  <path d="M760 284 L760 296" stroke="#7e8a94" fill="none" marker-end="url(#arr)"/>
+  <!-- engine to llm -->
+  <path d="M700 348 L700 380 L297 380 L297 470" stroke="#6da3c7" fill="none" marker-end="url(#arr)"/>
+  <text x="430" y="372" fill="#4d575f" font-size="9">encounter -> write the exchange</text>
+  <path d="M680 348 L680 396 L123 396 L123 470" stroke="#7e8a94" fill="none" marker-end="url(#arr)"/>
+  <text x="140" y="408" fill="#4d575f" font-size="9">06:00 plan day · 22:00 reflect</text>
+  <!-- rest to chat/narrator -->
+  <path d="M470 274 L470 412 L635 412 L635 470" stroke="#7e8a94" fill="none" marker-end="url(#arr)"/>
+  <path d="M490 274 L490 404 L793 404 L793 470" stroke="#d9534f" fill="none" marker-end="url(#arrA)"/>
+  <!-- llm to memory -->
+  <path d="M287 544 L287 560" stroke="#7e8a94" fill="none" marker-end="url(#arr)"/>
+  <path d="M471 544 L471 560" stroke="#7e8a94" fill="none" marker-end="url(#arr)"/>
+  <path d="M635 544 L635 560" stroke="#7e8a94" fill="none" marker-end="url(#arr)"/>
+  <!-- llm to ollama -->
+  <path d="M880 530 L940 530" stroke="#5cb870" fill="none" marker-end="url(#arr)"/>
+  <!-- save -->
+  <path d="M640 320 L562 320" stroke="#7e8a94" fill="none" marker-end="url(#arr)"/>
+  <text x="572" y="312" fill="#4d575f" font-size="9">autosave</text>
+
+  <!-- footer -->
+  <line x1="0" y1="700" x2="1180" y2="700" stroke="#232c35"/>
+  <text x="36" y="730" fill="#4d575f" font-size="10">POLIS — a living town of 24 LLM citizens · generative-agents memory · FastAPI + vanilla JS canvas · runs entirely on one machine</text>
+  <text x="1144" y="730" fill="#9a7335" font-size="10" text-anchor="end">github.com/Nanthu-FS/Polis</text>
+</svg>

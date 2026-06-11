@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>POLIS — field observatory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true"></span>
+    <h1>POLIS</h1>
+    <span class="brand-sub">field observatory · 24 minds</span>
+  </div>
+  <div class="clockblock">
+    <span id="daypart-icon" class="daypart" aria-hidden="true"></span>
+    <span id="clock">DAY 1 — 07:00</span>
+  </div>
+  <div class="controls">
+    <div class="speedgroup" role="group" aria-label="Simulation speed">
+      <button data-speed="0" aria-label="Pause">II</button>
+      <button data-speed="1" class="active">1×</button>
+      <button data-speed="2">2×</button>
+      <button data-speed="4">4×</button>
+    </div>
+    <div class="status-led" id="ollama-led" title="Ollama link">
+      <span class="led"></span><span class="led-label">LINK</span>
+    </div>
+  </div>
+</header>
+
+<main id="layout">
+
+  <aside id="census" class="panel">
+    <div class="panel-head">CENSUS<span class="panel-tick" id="census-count">24</span></div>
+    <ul id="roster"></ul>
+  </aside>
+
+  <section id="stage">
+    <canvas id="map"></canvas>
+    <div id="map-hint">drag to pan · scroll to zoom · click a citizen</div>
+  </section>
+
+  <aside id="inspector" class="panel">
+    <div class="panel-head">INSPECTOR<span class="panel-tick" id="insp-status">—</span></div>
+
+    <div id="insp-empty">
+      <div class="empty-glyph" aria-hidden="true">▖▘</div>
+      <p>No subject selected.<br>Click a citizen on the map<br>or in the census.</p>
+    </div>
+
+    <div id="insp-body" hidden>
+      <div class="subject-card">
+        <canvas id="portrait" width="64" height="64" aria-hidden="true"></canvas>
+        <div class="subject-meta">
+          <h2 id="insp-name">—</h2>
+          <div id="insp-job" class="dim">—</div>
+          <div id="insp-where" class="dim small">—</div>
+        </div>
+      </div>
+
+      <div class="needs">
+        <div class="need"><label>ENERGY</label><div class="bar"><div id="bar-energy"></div></div></div>
+        <div class="need"><label>SOCIAL</label><div class="bar"><div id="bar-social"></div></div></div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="dossier" role="tab">DOSSIER</button>
+        <button class="tab" data-tab="memory" role="tab">MEMORY</button>
+        <button class="tab" data-tab="bonds" role="tab">BONDS</button>
+        <button class="tab" data-tab="talk" role="tab">TALK</button>
+      </nav>
+
+      <div id="tab-dossier" class="tabpane">
+        <p id="insp-bio" class="bio"></p>
+        <div class="sec-label">TODAY'S PLAN</div>
+        <ul id="insp-schedule" class="plainlist"></ul>
+      </div>
+
+      <div id="tab-memory" class="tabpane" hidden>
+        <ul id="insp-memories" class="plainlist memlist"></ul>
+      </div>
+
+      <div id="tab-bonds" class="tabpane" hidden>
+        <ul id="insp-bonds" class="plainlist"></ul>
+      </div>
+
+      <div id="tab-talk" class="tabpane" hidden>
+        <div id="chat-log" aria-live="polite"></div>
+        <form id="chat-form">
+          <input id="chat-input" type="text" autocomplete="off"
+                 placeholder="Say something to them…" aria-label="Message">
+          <button type="submit">SEND</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<footer id="console">
+  <div id="feedwrap">
+    <div class="panel-head">DISPATCHES<span class="cursor" aria-hidden="true">▮</span></div>
+    <ul id="feed" aria-live="polite"></ul>
+  </div>
+  <form id="event-form">
+    <label for="event-input" class="sec-label">INJECT EVENT</label>
+    <div class="injectrow">
+      <input id="event-input" type="text" autocomplete="off"
+             placeholder="e.g. a traveling circus arrives at the plaza">
+      <button type="submit">BROADCAST</button>
+    </div>
+  </form>
+</footer>
+
+<script src="js/sprites.js"></script>
+<script src="js/renderer.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
