@@ -24,18 +24,22 @@ def _http() -> httpx.AsyncClient:
 
 
 async def generate(prompt: str, system: str = "", model: str = config.AGENT_MODEL,
-                   json_mode: bool = False, temperature: float = 0.8) -> str | None:
+                   json_mode: bool = False, temperature: float = 0.8,
+                   stop: list[str] | None = None) -> str | None:
     """One completion. Returns None on any failure — callers must fall back."""
     stats["queue"] += 1
     async with _sem:
         stats["queue"] -= 1
         stats["calls"] += 1
+        options = {"temperature": temperature, "num_predict": 400}
+        if stop:
+            options["stop"] = stop
         body = {
             "model": model,
             "prompt": prompt,
             "system": system,
             "stream": False,
-            "options": {"temperature": temperature, "num_predict": 400},
+            "options": options,
         }
         if json_mode:
             body["format"] = "json"

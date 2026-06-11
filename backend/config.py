@@ -1,7 +1,7 @@
 """Polis configuration."""
 
 OLLAMA_URL = "http://localhost:11434"
-AGENT_MODEL = "llama3.2:3b"          # daily plans, dialogue, reflections
+AGENT_MODEL = "llama2-uncensored:7b"  # daily plans, dialogue, reflections
 NARRATOR_MODEL = "qwen2.5:14b-instruct"  # event-feed narration (optional, falls back to AGENT_MODEL)
 EMBED_MODEL = "nomic-embed-text"
 

@@ -42,7 +42,7 @@ reconnects when it returns.
 
 | Layer | Tech |
 |---|---|
-| Agent minds | `llama3.2:3b` via Ollama |
+| Agent minds | `llama2-uncensored:7b` via Ollama (any Ollama model works — set `AGENT_MODEL` in `backend/config.py`) |
 | Narrator | `qwen2.5:14b-instruct` |
 | Memory retrieval | `nomic-embed-text` embeddings, cosine scoring |
 | Engine + server | Python 3.10, FastAPI, WebSocket state streaming |
@@ -51,7 +51,7 @@ reconnects when it returns.
 ## Run it
 
 ```
-ollama pull llama3.2:3b
+ollama pull llama2-uncensored:7b
 ollama pull qwen2.5:14b-instruct
 ollama pull nomic-embed-text
 

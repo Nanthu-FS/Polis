@@ -183,10 +183,12 @@ class Citizen:
             f"People in your life: {rels or 'mostly acquaintances'}\n\n"
             f"Conversation so far:\n{hist}\nVisitor: {user_message}\n{self.name}:"
         )
-        reply = await llm.generate(prompt, system=system, temperature=0.9)
+        reply = await llm.generate(prompt, system=system, temperature=0.9,
+                                   stop=["\nVisitor:", "Visitor:", f"\n{self.name}:"])
         if not reply:
             reply = "Sorry, my head's elsewhere today. Come find me a bit later."
-        reply = reply.strip().strip('"')[:500]
+        # weaker models sometimes script the visitor's next turn anyway
+        reply = reply.split("Visitor:")[0].strip().strip('"')[:500]
         await self.memory.add(
             f"A visitor spoke with me. They said: \"{user_message[:120]}\". I replied: \"{reply[:120]}\"",
             sim_minute, 4, "chat")
