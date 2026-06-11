@@ -101,6 +101,18 @@ const Renderer = (() => {
       c.fillStyle = "rgba(255,255,255,.10)";
       c.fillRect(px + 2, py + 2, pw - 4, 3);
     }
+
+    // bake static name plates into the base layer (was per-frame text)
+    c.font = "5px 'JetBrains Mono'";
+    c.textAlign = "center";
+    for (const b of buildings) {
+      if (b.kind === "home") continue;
+      const tx = (b.x + b.w / 2) * TILE, ty = b.y * TILE - 2;
+      c.fillStyle = "rgba(0,0,0,.55)";
+      c.fillRect(tx - b.name.length * 1.6, ty - 5, b.name.length * 3.2, 7);
+      c.fillStyle = "#cfd6dd";
+      c.fillText(b.name.toUpperCase(), tx, ty);
+    }
   }
 
   function setData(init) {
@@ -131,14 +143,17 @@ const Renderer = (() => {
   function draw() {
     frame++;
     if (!ctx) return;
+    // cap backing resolution: pixel art gains nothing above 1.5x,
+    // and a full-res canvas competes with Ollama for the GPU
+    const dpr = Math.min(devicePixelRatio, 1.5);
     const rect = canvas.getBoundingClientRect();
-    const tw = Math.round(rect.width * devicePixelRatio);
-    const th = Math.round(rect.height * devicePixelRatio);
+    const tw = Math.round(rect.width * dpr);
+    const th = Math.round(rect.height * dpr);
     if (canvas.width !== tw || canvas.height !== th) {
       canvas.width = tw;
       canvas.height = th;
     }
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.fillStyle = "#07090b";
     ctx.fillRect(0, 0, rect.width, rect.height);
@@ -184,19 +199,6 @@ const Renderer = (() => {
       drawBubble(a);
     }
 
-    // building labels at readable zoom
-    if (cam.zoom >= 1.6) {
-      ctx.font = "5px 'JetBrains Mono'";
-      ctx.textAlign = "center";
-      for (const b of buildings) {
-        if (b.kind === "home") continue;
-        ctx.fillStyle = "rgba(0,0,0,.55)";
-        const tx = (b.x + b.w / 2) * TILE, ty = b.y * TILE - 2;
-        ctx.fillRect(tx - b.name.length * 1.6, ty - 5, b.name.length * 3.2, 7);
-        ctx.fillStyle = "#cfd6dd";
-        ctx.fillText(b.name.toUpperCase(), tx, ty);
-      }
-    }
     ctx.restore();
   }
 
@@ -281,11 +283,23 @@ const Renderer = (() => {
 
     window.addEventListener("resize", () => { if (mapData) draw(); });
 
-    // rAF for smoothness, with an interval heartbeat as fallback: some
-    // embedded/backgrounded browsers throttle or suspend rAF entirely.
+    // rAF capped at ~30fps (plenty for tile-per-tick movement), with an
+    // interval heartbeat as fallback: some embedded/backgrounded browsers
+    // throttle or suspend rAF entirely.
+    const FRAME_MS = 33;
     let lastDraw = 0;
-    (function loop(ts) { lastDraw = performance.now(); draw(); requestAnimationFrame(loop); })();
-    setInterval(() => { if (performance.now() - lastDraw > 250) draw(); }, 200);
+    (function loop() {
+      requestAnimationFrame(loop);
+      const now = performance.now();
+      if (now - lastDraw < FRAME_MS || document.hidden) return;
+      lastDraw = now;
+      draw();
+    })();
+    // no document.hidden check here: embedded webviews report hidden=true
+    // permanently while still being visible — the heartbeat is their only paint
+    setInterval(() => {
+      if (performance.now() - lastDraw > 250) { lastDraw = performance.now(); draw(); }
+    }, 200);
   }
 
   function select(id) { selectedId = id; }

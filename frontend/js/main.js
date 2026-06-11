@@ -23,9 +23,8 @@
       }
     };
 
-    ws.onclose = () => setTimeout(connect, 1500);
-    // keepalive
-    setInterval(() => { if (ws.readyState === 1) ws.send("ping"); }, 20000);
+    ws.onclose = () => { clearInterval(keepalive); setTimeout(connect, 1500); };
+    const keepalive = setInterval(() => { if (ws.readyState === 1) ws.send("ping"); }, 20000);
   }
 
   Renderer.init(document.getElementById("map"), UI.selectCitizen);
