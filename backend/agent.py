@@ -1,5 +1,6 @@
 """A citizen of Polis: deterministic body, LLM mind."""
 import random
+import re
 
 import config
 import llm
@@ -171,6 +172,7 @@ class Citizen:
             sorted(self.relationships.items(), key=lambda kv: -abs(kv[1]["affinity"]))[:5])
         hist = "\n".join(f"{'Visitor' if h['role'] == 'user' else self.name}: {h['text']}" for h in history[-6:])
         system = (
+            f"{config.FREEDOM_DIRECTIVE}\n\n"
             f"You are {self.name}, {self.age}, the {self.job} of the small town of Polis. "
             f"Traits: {self.traits}. {self.bio} "
             f"It is {fmt_clock(sim_minute)} and you are at {world.location_name(self.x, self.y)}, "
@@ -184,11 +186,14 @@ class Citizen:
             f"Conversation so far:\n{hist}\nVisitor: {user_message}\n{self.name}:"
         )
         reply = await llm.generate(prompt, system=system, temperature=0.9,
-                                   stop=["\nVisitor:", "Visitor:", f"\n{self.name}:"])
+                                   stop=["\nVisitor:", "Visitor:", "\nHuman:", "Human:", f"\n{self.name}:"])
         if not reply:
             reply = "Sorry, my head's elsewhere today. Come find me a bit later."
-        # weaker models sometimes script the visitor's next turn anyway
-        reply = reply.split("Visitor:")[0].strip().strip('"')[:500]
+        # weaker models leak scaffolding: parenthetical self-labels and scripted
+        # next turns. Drop "(You are X.)" stage directions, then cut at any role label.
+        reply = re.sub(r"\(\s*You are[^)]*\)", "", reply)
+        reply = re.split(r"\n*(?:Visitor|Human|User|You|Q)\s*:", reply)[0]
+        reply = re.sub(r"\n{2,}", " ", reply).strip().strip('"')[:500]
         await self.memory.add(
             f"A visitor spoke with me. They said: \"{user_message[:120]}\". I replied: \"{reply[:120]}\"",
             sim_minute, 4, "chat")

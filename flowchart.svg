@@ -36,7 +36,7 @@
 
   <rect x="48" y="306" width="234" height="52" fill="#161c22" stroke="#d9534f"/>
   <text x="62" y="326" fill="#cfd6dd" font-size="12">Event console</text>
-  <text x="62" y="344" fill="#d9534f" font-size="10">inject: "a storm hits the school"</text>
+  <text x="62" y="344" fill="#d9534f" font-size="10">inject: "a circus arrives at the plaza"</text>
 
   <!-- ===================== SERVER ===================== -->
   <rect x="360" y="86" width="220" height="300" fill="#11151a" stroke="#232c35"/>

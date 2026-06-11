@@ -26,7 +26,7 @@ No cloud. No API keys. One machine, Ollama, and a browser.
   `recency + importance + relevance` (Park et al., *Generative Agents*, 2023).
 - **Reflect** — at night, citizens with enough new experience distill them
   into insights that become high-importance memories.
-- **React** — inject an event ("a storm damaged the school roof") and it
+- **React** — inject an event ("a traveling circus arrives at the plaza") and it
   spreads through every memory stream; citizens bring it up in their own
   conversations, and a narrator model comments on the town's mood.
 

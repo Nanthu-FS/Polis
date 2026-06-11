@@ -48,7 +48,7 @@ BUILDINGS = [
     Building("clinic",   "Polis Clinic",       28, 22, 6, 5, (30, 21), "civic"),
     Building("townhall", "Town Hall",          35, 22, 8, 6, (38, 21), "civic"),
     Building("library",  "The Archive",        12,  8, 6, 6, (14, 14), "civic"),
-    Building("school",   "Polis School",       12, 22, 6, 6, (14, 21), "civic"),
+    Building("theatre",  "The Mask Theatre",   12, 22, 6, 6, (14, 21), "social"),
     Building("workshop", "Forge & Fix",        44, 16, 6, 5, (43, 18), "work"),
     Building("farm",     "Northwind Farm",      3,  2, 8, 6, (8, 8),   "work"),
     # homes — west column

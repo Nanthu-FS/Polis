@@ -2,7 +2,7 @@ I built a town where 24 AI citizens live their own lives — entirely on my own 
 
 It's called Polis. A pixel-art town with a baker, a mayor, a librarian who distrusts her, a retired judge who holds court on a plaza bench. Every citizen has a persona, a job, a home, needs, relationships — and a persistent memory stream.
 
-Every morning, each citizen asks a local LLM to plan their day based on who they are and what they remember. They walk to work over A* pathfinding, bump into neighbors, and talk. When I injected "a storm damaged the school roof," the news spread through every memory stream: the teacher started lobbying the mayor about it, and two market traders worried about sales quotas in their own private conversation. Nobody scripted any of that.
+Every morning, each citizen asks a local LLM to plan their day based on who they are and what they remember. They walk to work over A* pathfinding, bump into neighbors, and talk. When I injected "a traveling circus arrives at the plaza," the news spread through every memory stream: citizens brought it up in their own private conversations, plans shifted, and the town narrator commented on the mood. Nobody scripted any of that.
 
 You can also walk up to any citizen and talk to them. They answer in character, grounded in what they actually lived through — not a system prompt, their memories.
 

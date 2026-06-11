@@ -73,5 +73,6 @@ That is how 24 agents stay affordable on a single local GPU.
 
 Every experience is stored with a timestamp, importance score, and a
 `nomic-embed-text` embedding. Retrieval ranks by
-`recency + importance + 1.5 x cosine relevance` — so when you ask the teacher
-about the storm, she answers from what she actually lived through.
+`recency + importance + 1.5 x cosine relevance` — so when you ask the
+playwright about last night's row at the tavern, she answers from what she
+actually lived through.

@@ -168,7 +168,7 @@ class Simulation:
                 f" \"summary\": \"one sentence, third person\","
                 f" \"affinity_delta\": <-10 to 10, how this changed their bond>}}"
             )
-            data = await llm.generate_json(prompt, temperature=0.95)
+            data = await llm.generate_json(prompt, system=config.FREEDOM_DIRECTIVE, temperature=0.95)
             lines, summary, delta = [], None, 0
             if isinstance(data, dict):
                 for ln in data.get("lines", [])[:6]:
@@ -223,9 +223,11 @@ class Simulation:
             f"Write 1-2 wry sentences about how the town takes the news. "
             f"Return JSON: {{\"narration\": \"...\"}}"
         )
-        data = await llm.generate_json(prompt, model=config.NARRATOR_MODEL, temperature=0.9)
+        data = await llm.generate_json(prompt, system=config.FREEDOM_DIRECTIVE,
+                                       model=config.NARRATOR_MODEL, temperature=0.9)
         if not isinstance(data, dict) or not data.get("narration"):
-            data = await llm.generate_json(prompt, temperature=0.9)  # fallback to small model
+            data = await llm.generate_json(prompt, system=config.FREEDOM_DIRECTIVE,
+                                           temperature=0.9)  # fallback to small model
         if isinstance(data, dict) and data.get("narration"):
             self._announce(str(data["narration"])[:300], kind="narrator")
 
